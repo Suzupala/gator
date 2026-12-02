@@ -1,22 +1,20 @@
 package main
 
 import (
-    "context"
-    "fmt"
+	"context"
+	"fmt"
 
-    "github.com/suzupala/gator/internal/database"
+	"github.com/suzupala/gator/internal/database"
 )
 
 func middlewareLoggedIn(handler func(s *state, cmd command, user database.User) error) func(*state, command) error {
-    return func(s *state, cmd command) error {
-        currentUser, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
-        if err != nil {
-            fmt.Printf("invalid user\n")
-            return err
-        }
-        return handler(s, cmd, currentUser)
-    }
+	return func(s *state, cmd command) error {
+		currentUser, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
+		if err != nil {
+			fmt.Printf("invalid user\n")
+			return err
+		}
+		return handler(s, cmd, currentUser)
+	}
 
 }
-
-
