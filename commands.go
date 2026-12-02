@@ -39,4 +39,5 @@ func registerCommands(c *commands) {
 	c.register("following", middlewareLoggedIn(handlerFollowing))
 	c.register("unfollow", middlewareLoggedIn(handlerUnfollow))
 	c.register("browse", middlewareLoggedIn(handlerBrowse))
+	c.register("help", handlerHelp)
 }
