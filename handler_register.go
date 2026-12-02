@@ -25,7 +25,7 @@ func handlerRegister(s *state, cmd command) error {
 	if err != nil {
 		return fmt.Errorf("could not create user %q: %w\n", cmd.args[0], err)
 	}
-    fmt.Printf("Created user with following specifications:\n %+v\n", usr)
+	fmt.Printf("Created user with following specifications:\n %+v\n", usr)
 	err = s.cfg.SetUser(usr.Name)
 	if err != nil {
 		return err
