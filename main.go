@@ -33,20 +33,7 @@ func main() {
 	currentCommands := commands{
 		cmds: make(map[string]func(*state, command) error),
 	}
-
-	currentCommands.register("login", handlerLogin)
-	currentCommands.register("register", handlerRegister)
-    currentCommands.register("reset", handlerReset)
-    currentCommands.register("users", handlerGetUsers)
-    currentCommands.register("agg", middlewareLoggedIn(handlerAgg))
-    currentCommands.register("addfeed", middlewareLoggedIn(handlerAddFeed))
-    currentCommands.register("feeds", handlerFeeds)
-    currentCommands.register("follow", middlewareLoggedIn(handlerFollow))
-    currentCommands.register("following", middlewareLoggedIn(handlerFollowing))
-    currentCommands.register("unfollow", middlewareLoggedIn(handlerUnfollow))
-    currentCommands.register("browse", middlewareLoggedIn(handlerBrowse))
-
-
+	registerCommands(&currentCommands)
 
 	if len(os.Args) < 2 {
 		fmt.Printf("no argument provided\n")
