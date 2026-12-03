@@ -10,6 +10,11 @@ import (
 	"github.com/suzupala/gator/internal/database"
 )
 
+type state struct {
+	cfg *config.Config
+	db  *database.Queries
+}
+
 func main() {
 	c, err := config.Read()
 	if err != nil {
