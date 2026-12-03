@@ -18,17 +18,18 @@ Download the repo .zip:
 ```sh
 curl -L -o gator.zip https://github.com/suzupala/gator/archive/refs/heads/main.zip
 ```
-Then extract the zip, enter sql/schema, and apply the migrations to the existing database:
+Then extract the zip, enter sql/schema, and apply the migrations to the existing empty database:
 ```sh
 unzip gator.zip
+cd gator-main/sql/schema
 ```
-shows the path to sql/schema
+
 
 Example with Goose:
 ```sh
 go install github.com/pressly/goose/v3/cmd/goose@latest
 ```
-then from sql/schema run:
+In the gator-main/sql/schema directory run:
 ```sh
 goose postgres "postgres://username:password@localhost:5432/database?sslmode=disable" up
 ```
