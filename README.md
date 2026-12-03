@@ -12,13 +12,36 @@ Then install `gator` with:
 go install github.com/suzupala/gator@latest
 ```
 
+## Schema
+
+Download the repo .zip:
+```sh
+curl -L -o gator.zip https://github.com/suzupala/gator/archive/refs/heads/main.zip
+```
+Then extract the zip, enter sql/schema, and apply the migrations to the existing database:
+```sh
+unzip gator.zip
+```
+shows the path to sql/schema
+
+Example with Goose:
+```sh
+go install github.com/pressly/goose/v3/cmd/goose@latest
+```
+then from sql/schema run:
+```sh
+goose postgres "postgres://username:password@localhost:5432/database?sslmode=disable" up
+```
+Replace the url with your database connection string. 
+
+
 ## Config
 
 Create a `.gatorconfig.json` file in your home dir, with the following structure:
 
 ```json
 {
-  "db_url": "postgres://username:@localhost:5432/database?sslmode=disable"
+  "db_url": "postgres://username:password@localhost:5432/database?sslmode=disable"
 }
 ```
 
